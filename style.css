@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 3em;
+    margin: 20px 0 10px;
+    background: linear-gradient(45deg, #ffd700, #ff8c00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2em;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+.solar-system {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    margin: 50px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    border-radius: 50%;
+    box-shadow:
+        0 0 40px #ffd700,
+        0 0 80px #ff8c00,
+        0 0 120px #ff4500;
+    z-index: 10;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.sun-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 40px #ffd700; }
+    to { box-shadow: 0 0 80px #ffd700; }
+}
+
+/* Orbits */
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Mercury */
+.mercury-orbit {
+    width: 150px;
+    height: 150px;
+    animation: rotate 2s linear infinite;
+}
+
+.mercury {
+    width: 8px;
+    height: 8px;
+    background: #8c7853;
+}
+
+/* Venus */
+.venus-orbit {
+    width: 200px;
+    height: 200px;
+    animation: rotate 3.5s linear infinite;
+}
+
+.venus {
+    width: 14px;
+    height: 14px;
+    background: #ffc649;
+}
+
+/* Earth */
+.earth-orbit {
+    width: 260px;
+    height: 260px;
+    animation: rotate 5s linear infinite;
+}
+
+.earth {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #4a90e2, #2e7d32);
+    position: relative;
+}
+
+.moon {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 50%;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: rotate-moon 1s linear infinite;
+}
+
+@keyframes rotate-moon {
+    from { transform: translateX(-50%) rotate(0deg) translateX(15px); }
+    to { transform: translateX(-50%) rotate(360deg) translateX(15px); }
+}
+
+/* Mars */
+.mars-orbit {
+    width: 320px;
+    height: 320px;
+    animation: rotate 7s linear infinite;
+}
+
+.mars {
+    width: 12px;
+    height: 12px;
+    background: #cd5c5c;
+}
+
+/* Jupiter */
+.jupiter-orbit {
+    width: 420px;
+    height: 420px;
+    animation: rotate 12s linear infinite;
+}
+
+.jupiter {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #c88b3a, #a67c52);
+}
+
+/* Saturn */
+.saturn-orbit {
+    width: 520px;
+    height: 520px;
+    animation: rotate 16s linear infinite;
+}
+
+.saturn {
+    width: 30px;
+    height: 30px;
+    background: #f4e7c3;
+    position: relative;
+}
+
+.ring {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border: 3px solid rgba(244, 231, 195, 0.6);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+}
+
+/* Uranus */
+.uranus-orbit {
+    width: 620px;
+    height: 620px;
+    animation: rotate 20s linear infinite;
+}
+
+.uranus {
+    width: 22px;
+    height: 22px;
+    background: #4fd0e7;
+}
+
+/* Neptune */
+.neptune-orbit {
+    width: 720px;
+    height: 720px;
+    animation: rotate 25s linear infinite;
+}
+
+.neptune {
+    width: 20px;
+    height: 20px;
+    background: #4166f5;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Planet Info Section */
+.info {
+    margin-top: 100px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.info h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.planet-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid;
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateX(10px);
+}
+
+.planet-name {
+    display: block;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.planet-desc {
+    display: block;
+    color: #aaa;
+    font-size: 0.95em;
+}
+
+/* Planet Colors */
+.mercury-color { color: #8c7853; }
+.info-item:nth-child(1) { border-left-color: #8c7853; }
+
+.venus-color { color: #ffc649; }
+.info-item:nth-child(2) { border-left-color: #ffc649; }
+
+.earth-color { color: #4a90e2; }
+.info-item:nth-child(3) { border-left-color: #4a90e2; }
+
+.mars-color { color: #cd5c5c; }
+.info-item:nth-child(4) { border-left-color: #cd5c5c; }
+
+.jupiter-color { color: #c88b3a; }
+.info-item:nth-child(5) { border-left-color: #c88b3a; }
+
+.saturn-color { color: #f4e7c3; }
+.info-item:nth-child(6) { border-left-color: #f4e7c3; }
+
+.uranus-color { color: #4fd0e7; }
+.info-item:nth-child(7) { border-left-color: #4fd0e7; }
+
+.neptune-color { color: #4166f5; }
+.info-item:nth-child(8) { border-left-color: #4166f5; }
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .solar-system {
+        width: 600px;
+        height: 600px;
+        transform: scale(0.8);
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .planet-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .solar-system {
+        width: 400px;
+        height: 400px;
+        transform: scale(0.6);
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+}
